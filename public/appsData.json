@@ -1,0 +1,174 @@
+[
+    {
+      "id": "edu001",
+      "name": "Programming Hero",
+      "developer": "Programming Hero Ltd.",
+      "thumbnail": "https://i.ibb.co/sWbb4Z5/programming-hero-thumb.jpg",
+      "banner": "https://i.ibb.co/vj5rT68/programming-hero-banner.jpg",
+      "downloads": 3500000,
+      "category": "Education",
+      "rating": 4.8,
+      "description": "Fun and interactive way to learn programming from scratch.",
+      "features": ["Gamified learning", "Real-world projects", "Beginner friendly"],
+      "reviews": [
+        {
+          "user": "coder_nadia",
+          "rating": 5,
+          "comment": "Best app for beginners!"
+        }
+      ]
+    },
+    {
+      "id": "edu002",
+      "name": "Duolingo",
+      "developer": "Duolingo Inc.",
+      "thumbnail": "https://i.ibb.co/4Rn2KrB/duolingo-thumb.jpg",
+      "banner": "https://i.ibb.co/kq7YBQQ/duolingo-banner.jpg",
+      "downloads": 500000000,
+      "category": "Education",
+      "rating": 4.6,
+      "description": "Learn over 30 languages with mini-games and streaks.",
+      "features": ["Language practice", "Streak rewards", "Grammar tips"],
+      "reviews": [
+        {
+          "user": "polyglot123",
+          "rating": 4,
+          "comment": "Good but too many ads in free version."
+        }
+      ]
+    },
+    {
+      "id": "edu003",
+      "name": "Khan Academy",
+      "developer": "Khan Academy",
+      "thumbnail": "https://i.ibb.co/BfX2kGK/khan-thumb.jpg",
+      "banner": "https://i.ibb.co/QQ4bR7W/khan-banner.jpg",
+      "downloads": 100000000,
+      "category": "Education",
+      "rating": 4.7,
+      "description": "Free courses on math, science, economics, and more.",
+      "features": ["Practice quizzes", "Video lectures", "Progress tracking"],
+      "reviews": [
+        {
+          "user": "study_nerd",
+          "rating": 5,
+          "comment": "Totally free and high quality content!"
+        }
+      ]
+    },
+    {
+      "id": "pro001",
+      "name": "Forest",
+      "developer": "SeekrTech",
+      "thumbnail": "https://i.ibb.co/YQqx2ff/forest-thumb.jpg",
+      "banner": "https://i.ibb.co/Sr3TMRH/forest-banner.jpg",
+      "downloads": 10000000,
+      "category": "Productivity",
+      "rating": 4.7,
+      "description": "Stay focused by planting trees during work.",
+      "features": ["Focus timer", "Tree growing", "Phone usage tracking"],
+      "reviews": [
+        {
+          "user": "focus_mania",
+          "rating": 5,
+          "comment": "Love the concept and it works!"
+        }
+      ]
+    },
+    {
+      "id": "pro002",
+      "name": "Trello",
+      "developer": "Atlassian",
+      "thumbnail": "https://i.ibb.co/3z2Y0cw/trello-thumb.jpg",
+      "banner": "https://i.ibb.co/x1S6vqW/trello-banner.jpg",
+      "downloads": 100000000,
+      "category": "Productivity",
+      "rating": 4.5,
+      "description": "Visual task management using boards and lists.",
+      "features": ["Task cards", "Drag and drop", "Collaboration tools"],
+      "reviews": [
+        {
+          "user": "team_leader",
+          "rating": 4,
+          "comment": "Great for team project management!"
+        }
+      ]
+    },
+    {
+      "id": "pro003",
+      "name": "Notion",
+      "developer": "Notion Labs, Inc.",
+      "thumbnail": "https://i.ibb.co/LvKL9VR/notion-thumb.jpg",
+      "banner": "https://i.ibb.co/YXfdZrf/notion-banner.jpg",
+      "downloads": 30000000,
+      "category": "Productivity",
+      "rating": 4.6,
+      "description": "All-in-one workspace for notes, databases, and tasks.",
+      "features": ["Templates", "Markdown support", "Cross-platform"],
+      "reviews": [
+        {
+          "user": "notion_fan",
+          "rating": 5,
+          "comment": "Highly flexible and minimalistic!"
+        }
+      ]
+    },
+    {
+      "id": "game001",
+      "name": "Asphalt 9: Legends",
+      "developer": "Gameloft",
+      "thumbnail": "https://i.ibb.co/Nt2D7M7/asphalt9-thumb.jpg",
+      "banner": "https://i.ibb.co/NY4cXfJ/asphalt9-banner.jpg",
+      "downloads": 100000000,
+      "category": "Gaming",
+      "rating": 4.5,
+      "description": "Arcade racing game with hyper-realistic graphics.",
+      "features": ["Multiplayer races", "Car upgrades", "Fast-paced gameplay"],
+      "reviews": [
+        {
+          "user": "racerx",
+          "rating": 4,
+          "comment": "Looks stunning but huge file size."
+        }
+      ]
+    },
+    {
+      "id": "game002",
+      "name": "Among Us",
+      "developer": "Innersloth LLC",
+      "thumbnail": "https://i.ibb.co/GTgfB2Z/amongus-thumb.jpg",
+      "banner": "https://i.ibb.co/FmWqtxT/amongus-banner.jpg",
+      "downloads": 500000000,
+      "category": "Gaming",
+      "rating": 4.3,
+      "description": "Multiplayer party game of teamwork and betrayal.",
+      "features": ["Crossplay", "Customization", "Voice chat supported"],
+      "reviews": [
+        {
+          "user": "imposter101",
+          "rating": 5,
+          "comment": "Great with friends!"
+        }
+      ]
+    },
+    {
+      "id": "game003",
+      "name": "Clash Royale",
+      "developer": "Supercell",
+      "thumbnail": "https://i.ibb.co/YZ2gbyZ/clash-thumb.jpg",
+      "banner": "https://i.ibb.co/DwWxFMN/clash-banner.jpg",
+      "downloads": 100000000,
+      "category": "Gaming",
+      "rating": 4.4,
+      "description": "Real-time strategy card game from the makers of Clash of Clans.",
+      "features": ["1v1 battles", "Clan wars", "Live tournaments"],
+      "reviews": [
+        {
+          "user": "deck_master",
+          "rating": 4,
+          "comment": "Addictive and competitive."
+        }
+      ]
+    }
+  ]
+  

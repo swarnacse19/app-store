@@ -1,9 +1,10 @@
 import React from 'react';
+import AppSlider from '../Components/AppSlider';
 
 function Home() {
   return (
     <div>
-      <h2>this is home</h2>
+      <AppSlider></AppSlider>
     </div>
   );
 }
