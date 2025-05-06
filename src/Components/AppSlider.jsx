@@ -32,7 +32,7 @@ const AppSlider = () => {
   }, []);
 
   return (
-    <div className="w-full rounded-lg border overflow-hidden">
+    <div className="w-full rounded-xl border overflow-hidden">
       <div className="relative">
         {slides.map((slide, index) => (
           <div
@@ -46,7 +46,7 @@ const AppSlider = () => {
               alt={slide.caption}
               className="w-full h-[565px] object-cover"
             />
-            <div className="absolute bottom-5 left-5 bg-black bg-opacity-60 text-white text-xl px-4 py-2 rounded">
+            <div className="absolute bottom-5 left-5 bg-black bg-opacity-60 text-white font-semibold text-xl px-4 py-2 rounded">
               {slide.caption}
             </div>
           </div>
