@@ -4,6 +4,7 @@ import Trending from '../Components/Trending';
 import Productivity from '../Components/Productivity';
 import Gaming from '../Components/Gaming';
 import Educational from '../Components/Educational';
+import Reviews from '../Components/Reviews';
 
 function Home() {
   return (
@@ -13,6 +14,7 @@ function Home() {
       <Productivity></Productivity>
       <Gaming></Gaming>
       <Educational></Educational>
+      <Reviews></Reviews>
     </div>
   );
 }

@@ -14,7 +14,7 @@ function Educational() {
           });
       }, []);
   return (
-    <div className="mt-20">
+    <div className="mt-20 p-10 bg-base-300 rounded-lg">
           <h2 className="text-3xl font-bold text-center text-blue-600 mb-10">
             Educational Apps
           </h2>

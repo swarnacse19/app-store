@@ -15,7 +15,7 @@ function Productivity() {
 
       //console.log(apps);
   return (
-    <div className='mt-20'>
+    <div className='mt-20 p-10 bg-base-300 rounded-lg'>
       <h2 className='text-3xl font-bold text-center text-blue-600 mb-10'>Productivity Apps</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
             {productApps.map(app => (
