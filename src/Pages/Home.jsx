@@ -8,7 +8,7 @@ import Reviews from '../Components/Reviews';
 
 function Home() {
   return (
-    <div className='my-8'>
+    <div className='my-12'>
       <AppSlider></AppSlider>
       <Trending></Trending>
       <Productivity></Productivity>
