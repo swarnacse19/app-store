@@ -1,13 +1,15 @@
-import React, { use, useState } from "react";
+import React, { use, useRef, useState } from "react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import { ToastContainer, toast } from "react-toastify";
+
 function Login() {
   const [error, setError] = useState("");
-  const {signIn} = use(AuthContext);
+  const emailRef = useRef();
+  const {signIn, resetPassword} = use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   const handleLogin = (e) =>{
@@ -29,6 +31,24 @@ function Login() {
       setError(errorCode);
     });
   }
+
+  const handleForgetPassword = () => {
+    const email = emailRef.current.value;
+  
+    if (!email) {
+      toast.error("Please enter your email address first!");
+      return;
+    }
+  
+    setError('');
+    resetPassword(email)
+      .then(() => {
+        toast.warning('A password reset email is sent. Please check your inbox.');
+      })
+      .catch(error => {
+        setError(error.message);
+      });
+  };
   return (
     <div className="bg-base-200">
       <header className="max-w-11/12 mx-auto">
@@ -42,14 +62,14 @@ function Login() {
             </h2>
             <form onSubmit={handleLogin}>
               <label className="label">Email</label>
-              <input type="email" name="email" className="input mb-5" placeholder="Email" />
+              <input type="email" name="email" ref={emailRef} className="input mb-5" placeholder="Email" />
               <label className="label">Password</label>
               <input
                 type="password" name="password"
                 className="input mb-5"
                 placeholder="Password"
               />
-              <div>
+              <div onClick={handleForgetPassword}>
                 <a className="link link-hover text-neutral-400 font-semibold">
                   Forgot password?
                 </a>

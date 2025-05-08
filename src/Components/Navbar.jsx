@@ -3,6 +3,7 @@ import { RiAppStoreFill } from "react-icons/ri";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import { ToastContainer, toast } from "react-toastify";
+import userIcon from "../assets/userIcon.png";
 
 function Navbar() {
   const links = (
@@ -22,7 +23,7 @@ function Navbar() {
         console.log(error);
       });
   };
-  //console.log(user);
+  console.log(user);
   return (
     <div className="navbar">
       <div className="navbar-start">
@@ -60,18 +61,25 @@ function Navbar() {
         <ul className="menu menu-horizontal px-1 gap-7 text-xl font-medium text-gray-400">{links}</ul>
       </div>
       <div className="navbar-end">
+      <div className="flex gap-5">
+        <img
+          className="w-12 rounded-full"
+          src={`${user ? user.photoURL : userIcon}`}
+          alt=""
+        />
         {user ? (
           <button
-            onClick={handleLogOut}
-            className="btn bg-blue-600 text-white font-semibold"
-          >
-            Logout
-          </button>
+          onClick={handleLogOut}
+          className="btn bg-blue-600 text-white font-semibold"
+        >
+          Logout
+        </button>
         ) : (
           <Link to="/login" className="btn bg-blue-600 text-white font-semibold">
             Login
           </Link>
         )}
+      </div>
       </div>
       <ToastContainer position="top-right" autoClose={3000} />
     </div>
