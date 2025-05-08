@@ -1,12 +1,15 @@
-import React, { use } from "react";
+import React, { use, useState } from "react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import { FcGoogle } from "react-icons/fc";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
+import { ToastContainer, toast } from "react-toastify";
 function Login() {
-
-  const {signIn} = use(AuthContext)
+  const [error, setError] = useState("");
+  const {signIn} = use(AuthContext);
+  const location = useLocation();
+  const navigate = useNavigate();
   const handleLogin = (e) =>{
     e.preventDefault();
     const form = e.target;
@@ -16,14 +19,14 @@ function Login() {
     //console.log({email, password});
     signIn(email, password)
     .then(result =>{
-      const user = result.user;
-      console.log(user);
+      //const user = result.user;
+      toast.success("Login successful!");
+      setTimeout(() => navigate(`${location.state ? location.state : "/"}`), 3000);
     })
     .catch((error) => {
       const errorCode = error.code;
-      const errorMessage = error.message;
-      alert(errorMessage, errorCode);
-      // ..
+      //const errorMessage = error.message;
+      setError(errorCode);
     });
   }
   return (
@@ -51,6 +54,9 @@ function Login() {
                   Forgot password?
                 </a>
               </div>
+
+              {error && <p className="text-red-600 text-xs">{error}</p>}
+
               <button type="submit" className="btn bg-blue-600 text-white font-semibold text-xl mt-4 w-full">
                 Login
               </button>
@@ -68,6 +74,7 @@ function Login() {
           </div>
         </div>
       </div>
+      <ToastContainer position="top-right" autoClose={5000} />
       <Footer></Footer>
     </div>
   );

@@ -5,6 +5,9 @@ import Profile from "../Pages/Profile";
 import Contact from "../Pages/Contact";
 import Login from "../Pages/Login";
 import Register from "../Pages/Register";
+import PrivateRoute from "../provider/PrivateRoute";
+import ErrorPage from "../Pages/ErrorPage";
+import Developers from "../Pages/Developers";
 
 const router = createBrowserRouter([
     {
@@ -17,11 +20,19 @@ const router = createBrowserRouter([
             },
             {
                 path: '/profile',
-                Component: Profile
+                element: (
+                    <PrivateRoute>
+                        <Profile></Profile>
+                    </PrivateRoute>
+                ),
             },
             {
-                path: '/contact',
-                Component: Contact
+                path: '/developers',
+                element: (
+                    <PrivateRoute>
+                        <Developers></Developers>
+                    </PrivateRoute>
+                )
             }
         ]
     },
@@ -35,7 +46,7 @@ const router = createBrowserRouter([
     },
     {
         path: '/*',
-        element: <h2>error page 404</h2>
+        Component: ErrorPage
     }
 ]);
 

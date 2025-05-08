@@ -2,21 +2,21 @@ import React, { use } from "react";
 import { RiAppStoreFill } from "react-icons/ri";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
+import { ToastContainer, toast } from "react-toastify";
 
 function Navbar() {
   const links = (
     <>
-    <NavLink to="/">Home</NavLink>
+    <NavLink to="/">Apps</NavLink>
         <NavLink to="/profile">MyProfile</NavLink>
-        <NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/developers">Developers</NavLink>
     </>
   );
   const { user, logOut } = use(AuthContext);
   const handleLogOut = () => {
     logOut()
       .then(() => {
-        console.log("logout");
-        alert("You Logged Out successfully");
+        toast.success("Logout Successfully!");
       })
       .catch((error) => {
         console.log(error);
@@ -73,6 +73,7 @@ function Navbar() {
           </Link>
         )}
       </div>
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 }

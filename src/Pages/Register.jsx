@@ -4,48 +4,55 @@ import { AuthContext } from "../provider/AuthProvider";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import { FcGoogle } from "react-icons/fc";
+import { ToastContainer, toast } from "react-toastify";
 
 const Register = () => {
   const { createUser, setUser, updateUser } = use(AuthContext);
-  const [nameError, setNameError] = useState("");
-
+  const [error, setError] = useState("");
   const navigate = useNavigate();
   const handleRegister = (e) => {
     e.preventDefault();
     //console.log(e.target);
     const form = e.target;
     const name = form.name.value;
-    if (name.length < 5) {
-      setNameError("Name should be more then 5 character");
-      return;
-    } else {
-      setNameError("");
-    }
     const photo = form.photo.value;
     const email = form.email.value;
     const password = form.password.value;
-    console.log("hello");
-    //console.log({ name, photo, email, password });
+    
+    const uppercasePattern = /[A-Z]/;
+    const lowercasePattern = /[a-z]/;
+
+  if (password.length < 6) {
+    setError("Password must be at least 6 characters long");
+    return;
+  } else if (!uppercasePattern.test(password)) {
+    setError("Password must contain at least one uppercase letter");
+    return;
+  } else if (!lowercasePattern.test(password)) {
+    setError("Password must contain at least one lowercase letter");
+    return;
+  } else {
+    setError(""); 
+  }
     createUser(email, password)
       .then((result) => {
         const user = result.user;
-        setUser(user);
-        // updateUser({ displayName: name, photoURL: photo })
-        //   .then(() => {
-        //     setUser({ ...user, displayName: name, photoURL: photo });
-        //     navigate("/");
-        //   })
-        //   .catch((error) => {
-        //     console.log(error);
-        //     setUser(user);
-        //   });
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+            toast.success("Registration successful!");
+            setTimeout(() => navigate("/"), 3000);
+          })
+          .catch((error) => {
+            setUser(user);
+          });
       })
       .catch((error) => {
-        const errorCode = error.code;
+        //const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorMessage, errorCode);
-        // ..
+        setError(errorMessage);
       });
+
   };
   return (
     <div className="bg-base-200">
@@ -68,8 +75,6 @@ const Register = () => {
                 placeholder="Name"
                 required
               />
-
-              {nameError && <p className="text-xs text-error">{nameError}</p>}
 
               {/* Photo URl  */}
               <label className="label">Photo URl </label>
@@ -101,6 +106,8 @@ const Register = () => {
                 required
               />
 
+              {error && <p className="text-red-600 text-xs">{error}</p>}
+
               <button type="submit" className="btn btn-neutral mt-4">
                 Register
               </button>
@@ -123,6 +130,7 @@ const Register = () => {
           </p>
         </div>
       </div>
+      <ToastContainer position="top-right" autoClose={5000} />
       <Footer></Footer>
     </div>
   );
