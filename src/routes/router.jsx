@@ -3,6 +3,8 @@ import Root from "../Layouts/Root";
 import Home from "../Pages/Home";
 import Profile from "../Pages/Profile";
 import Contact from "../Pages/Contact";
+import Login from "../Pages/Login";
+import Register from "../Pages/Register";
 
 const router = createBrowserRouter([
     {
@@ -24,8 +26,12 @@ const router = createBrowserRouter([
         ]
     },
     {
-        path: "/auth",
-        element: <h2>auth layout</h2>
+        path: "/login",
+        Component: Login
+    },
+    {
+        path: "/register",
+        Component: Register
     },
     {
         path: '/*',
