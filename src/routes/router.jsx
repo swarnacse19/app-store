@@ -7,6 +7,7 @@ import Register from "../Pages/Register";
 import PrivateRoute from "../provider/PrivateRoute";
 import ErrorPage from "../Pages/ErrorPage";
 import Developers from "../Pages/Developers";
+import AppDetails from "../Pages/AppDetails";
 
 const router = createBrowserRouter([
     {
@@ -30,6 +31,15 @@ const router = createBrowserRouter([
                 element: (
                     <PrivateRoute>
                         <Developers></Developers>
+                    </PrivateRoute>
+                )
+            },
+            {
+                path: '/:id',
+                loader:()=>fetch('/appsData.json'),
+                element:(
+                    <PrivateRoute>
+                        <AppDetails></AppDetails>
                     </PrivateRoute>
                 )
             }

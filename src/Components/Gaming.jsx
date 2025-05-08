@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { FaStar } from "react-icons/fa";
+import { useNavigate } from "react-router";
 
 function Gaming() {
   const [gameApps, setGameApps] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetch("./appsData.json")
@@ -19,7 +21,7 @@ function Gaming() {
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
         {gameApps.map((app) => (
-          <div
+          <div onClick={() => navigate(`/${app.id}`)}
             key={app.id}
             className="bg-white border border-gray-400 shadow-md rounded-lg p-4"
           >
