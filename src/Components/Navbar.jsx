@@ -65,7 +65,8 @@ function Navbar() {
         <img
           className="w-12 rounded-full"
           src={`${user ? user.photoURL : userIcon}`}
-          alt=""
+          alt="" title={user ? user.displayName : "Guest"}
+
         />
         {user ? (
           <button
