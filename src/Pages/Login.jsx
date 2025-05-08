@@ -1,9 +1,31 @@
-import React from "react";
+import React, { use } from "react";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import { FcGoogle } from "react-icons/fc";
 import { Link } from "react-router";
+import { AuthContext } from "../provider/AuthProvider";
 function Login() {
+
+  const {signIn} = use(AuthContext)
+  const handleLogin = (e) =>{
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+
+    console.log({email, password});
+    signIn(email, password)
+    .then(result =>{
+      const user = result.user;
+      console.log(user);
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      alert(errorMessage, errorCode);
+      // ..
+    });
+  }
   return (
     <div className="bg-base-200">
       <header className="max-w-11/12 mx-auto">
@@ -15,12 +37,12 @@ function Login() {
             <h2 className="text-2xl font-bold text-center text-blue-600 mb-5">
               Login Here
             </h2>
-            <form>
+            <form onSubmit={handleLogin}>
               <label className="label">Email</label>
-              <input type="email" className="input mb-5" placeholder="Email" />
+              <input type="email" name="email" className="input mb-5" placeholder="Email" />
               <label className="label">Password</label>
               <input
-                type="password"
+                type="password" name="password"
                 className="input mb-5"
                 placeholder="Password"
               />
@@ -29,7 +51,7 @@ function Login() {
                   Forgot password?
                 </a>
               </div>
-              <button className="btn bg-blue-600 text-white font-semibold text-xl mt-4 w-full">
+              <button type="submit" className="btn bg-blue-600 text-white font-semibold text-xl mt-4 w-full">
                 Login
               </button>
               <div className="flex items-center gap-2 my-4">

@@ -4,7 +4,18 @@ import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 
 function Navbar() {
-  const {user} = use(AuthContext);
+  const {user, logOut} = use(AuthContext);
+  const handleLogOut = () =>{
+    logOut()
+    .then(() => {
+      console.log("logout");
+      alert("You Logged Out successfully");
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+  }
+  //console.log(user);
   return (
     <div className='flex justify-between items-center my-6'>
         <div className='flex items-center gap-2'>
@@ -17,7 +28,9 @@ function Navbar() {
         <NavLink to="/contact">Contact</NavLink>
         </div>
         <div>
-            <Link to="/login" className='btn btn-primary px-7 font-semibold'>Login</Link>
+            {
+              user ? <button onClick={handleLogOut} className='btn btn-primary px-7 font-semibold'>Logout</button> : <Link to="/login" className='btn btn-primary px-7 font-semibold'>Login</Link>
+            }
         </div>
     </div>
   );
