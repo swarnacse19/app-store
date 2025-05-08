@@ -10,10 +10,9 @@ const Register = () => {
   const [nameError, setNameError] = useState("");
 
   const navigate = useNavigate();
-
   const handleRegister = (e) => {
     e.preventDefault();
-    console.log(e.target);
+    //console.log(e.target);
     const form = e.target;
     const name = form.name.value;
     if (name.length < 5) {
@@ -26,26 +25,26 @@ const Register = () => {
     const email = form.email.value;
     const password = form.password.value;
     console.log({ name, photo, email, password });
-    // createUser(email, password)
-    //   .then((result) => {
-    //     const user = result.user;
-    //     // console.log(user);
-    //     updateUser({ displayName: name, photoURL: photo })
-    //       .then(() => {
-    //         setUser({ ...user, displayName: name, photoURL: photo });
-    //         navigate("/");
-    //       })
-    //       .catch((error) => {
-    //         console.log(error);
-    //         setUser(user);
-    //       });
-    //   })
-    //   .catch((error) => {
-    //     const errorCode = error.code;
-    //     const errorMessage = error.message;
-    //     alert(errorMessage, errorCode);
-    //     // ..
-    //   });
+    createUser(email, password)
+      .then((result) => {
+        const user = result.user;
+        setUser(user);
+        // updateUser({ displayName: name, photoURL: photo })
+        //   .then(() => {
+        //     setUser({ ...user, displayName: name, photoURL: photo });
+        //     navigate("/");
+        //   })
+        //   .catch((error) => {
+        //     console.log(error);
+        //     setUser(user);
+        //   });
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        alert(errorMessage, errorCode);
+        // ..
+      });
   };
   return (
     <div className="bg-base-200">
