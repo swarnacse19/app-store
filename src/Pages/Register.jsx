@@ -7,7 +7,7 @@ import { FcGoogle } from "react-icons/fc";
 import { ToastContainer, toast } from "react-toastify";
 
 const Register = () => {
-  const { createUser, setUser, updateUser } = use(AuthContext);
+  const { createUser, setUser, updateUser, signInWithGoogle } = use(AuthContext);
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const handleRegister = (e) => {
@@ -18,22 +18,22 @@ const Register = () => {
     const photo = form.photo.value;
     const email = form.email.value;
     const password = form.password.value;
-    
+
     const uppercasePattern = /[A-Z]/;
     const lowercasePattern = /[a-z]/;
 
-  if (password.length < 6) {
-    setError("Password must be at least 6 characters long");
-    return;
-  } else if (!uppercasePattern.test(password)) {
-    setError("Password must contain at least one uppercase letter");
-    return;
-  } else if (!lowercasePattern.test(password)) {
-    setError("Password must contain at least one lowercase letter");
-    return;
-  } else {
-    setError(""); 
-  }
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters long");
+      return;
+    } else if (!uppercasePattern.test(password)) {
+      setError("Password must contain at least one uppercase letter");
+      return;
+    } else if (!lowercasePattern.test(password)) {
+      setError("Password must contain at least one lowercase letter");
+      return;
+    } else {
+      setError("");
+    }
     createUser(email, password)
       .then((result) => {
         const user = result.user;
@@ -52,7 +52,6 @@ const Register = () => {
         const errorMessage = error.message;
         setError(errorMessage);
       });
-
   };
   return (
     <div className="bg-base-200">
@@ -116,7 +115,20 @@ const Register = () => {
                 <span className="text-neutral-400 text-sm">OR</span>
                 <hr className="flex-grow border-t border-gray-500" />
               </div>
-              <button className="btn w-full text-pink-700 border-pink-700">
+              <button
+                type="button"
+                className="btn w-full text-pink-700 border-pink-700"
+                onClick={() => {
+                  signInWithGoogle()
+                    .then((result) => {
+                      toast.success("Signed in with Google successfully!");
+                      setTimeout(() => navigate("/"), 3000);
+                    })
+                    .catch((error) => {
+                      setError(error.message);
+                    });
+                }}
+              >
                 <FcGoogle size={25} />
                 Sign up with Google
               </button>
