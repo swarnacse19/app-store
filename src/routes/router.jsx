@@ -35,7 +35,7 @@ const router = createBrowserRouter([
                 )
             },
             {
-                path: '/:id',
+                path: '/app/:id',
                 loader:()=>fetch('/appsData.json'),
                 element:(
                     <PrivateRoute>

@@ -24,3 +24,4 @@ https://app-store-auth-e0ef7.web.app/
 - react-icons
 - tailwindcss
 - daisyUi
+- npm install react-helmet-async --legacy-peer-deps

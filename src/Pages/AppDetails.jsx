@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLoaderData, useParams } from 'react-router';
 
 function AppDetails() {
@@ -46,7 +47,11 @@ function AppDetails() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4 border-2 mb-10 mt-10 bg-white shadow-md rounded-lg">
+    <div>
+        <Helmet>,
+            <title>AppDetails</title>
+        </Helmet>
+        <div className="max-w-4xl mx-auto p-4 border-2 mb-10 mt-10 bg-white shadow-md rounded-lg">
       <img src={banner} alt={name} className="w-full h-64 object-cover rounded mb-6" />
       <h2 className="text-3xl font-bold mb-2">{name}</h2>
       <p className="text-gray-600 mb-2">Developer: {developer}</p>
@@ -101,6 +106,7 @@ function AppDetails() {
           </ul>
         )}
       </div>
+    </div>
     </div>
   );
 }
